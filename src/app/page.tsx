@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { ScheduleEntry } from "@/lib/types";
-import Link from "next/link";
+
 import { Timer, User, MapPin } from "lucide-react";
 import {
   Card,
@@ -349,57 +349,11 @@ export default function SchedulePage() {
             <img
               src="/UOL-Sargodha-White.png"
               alt="UOL Logo"
-              className="h-8 w-8 object-contain dark:hidden"
-            />
-            <img
-              src="/UOL-Sargodha-Black.png"
-              alt="UOL Logo"
-              className="h-8 w-8 object-contain hidden dark:block"
+              className="h-8 w-auto object-contain invert dark:invert-0 transition-all"
             />
             <h1 className="text-xl font-semibold tracking-tight">UOLHUB</h1>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/cr">
-              <Button
-                variant="outline"
-                size="sm"
-                className="hidden sm:flex items-center gap-2 border-green-500/30 text-green-600 hover:text-green-700 hover:bg-green-50 dark:text-green-500 dark:hover:bg-green-950/30 transition-colors"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                CR Portal
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                className="sm:hidden border-green-500/30 text-green-600 hover:text-green-700 hover:bg-green-50 dark:text-green-500 dark:hover:bg-green-950/30 transition-colors"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </Button>
-            </Link>
             <ThemeToggle />
           </div>
         </div>
@@ -626,14 +580,14 @@ export default function SchedulePage() {
                         <div className="flex flex-col items-center w-3 shrink-0">
                           {/* Dot */}
                           <div
-                            className={`w-3 h-3 rounded-full mt-1 shrink-0 border-2 border-background ring-1 ${
+                            className={`w-[14px] h-[14px] rounded-full mt-1 shrink-0 border-[2.5px] bg-background ${
                               status === "past"
-                                ? "bg-muted-foreground/40 ring-muted-foreground/20"
+                                ? "border-muted-foreground/30"
                                 : status === "active"
-                                  ? "bg-green-500 ring-green-500/30"
+                                  ? "border-green-500 bg-green-500"
                                   : status === "future"
-                                    ? "bg-amber-500 ring-amber-500/30"
-                                    : "bg-border ring-border/50"
+                                    ? "border-orange-500 bg-orange-500"
+                                    : "border-border"
                             }`}
                           />
                           {/* Line */}
@@ -652,16 +606,30 @@ export default function SchedulePage() {
 
                             {/* Countdown — only on next upcoming */}
                             {isNextUp && minutesLeft > 0 && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 px-2 py-0.5 rounded-full tabular-nums">
-                                <Timer className="w-3 h-3" />
+                              <Badge
+                                variant="default"
+                                className="text-white border-orange-500 bg-orange-500 hover:bg-orange-600 gap-1 rounded-[6px] tabular-nums px-2 py-0.5 border font-semibold shadow-none"
+                              >
+                                <Timer className="w-3.5 h-3.5" />
                                 {formatCountdown(minutesLeft)}
-                              </span>
+                              </Badge>
                             )}
                             {status === "active" && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 px-2 py-0.5 rounded-full">
-                                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                              <Badge
+                                variant="default"
+                                className="text-white border-green-500 bg-green-500 hover:bg-green-600 gap-1.5 rounded-[6px] px-2 py-0.5 border font-medium shadow-none"
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-white animate-bounce mt-0.5" />
                                 Live
-                              </span>
+                              </Badge>
+                            )}
+                            {status === "past" && (
+                              <Badge
+                                variant="default"
+                                className="text-white border-red-500 bg-red-500 hover:bg-red-600 gap-1.5 rounded-[6px] px-2 py-0.5 border font-medium uppercase tracking-tight shadow-none opacity-90"
+                              >
+                                Done
+                              </Badge>
                             )}
                           </div>
 
@@ -673,18 +641,15 @@ export default function SchedulePage() {
                               let opacity = "";
 
                               if (status === "past") {
-                                cardBorder =
-                                  "border-red-400/40 dark:border-red-500/30";
-                                cardBg = "bg-red-50/40 dark:bg-red-950/10";
-                                opacity = "opacity-70";
+                                cardBorder = "border-[2px] border-red-500";
+                                cardBg = "bg-background";
+                                opacity = "opacity-80";
                               } else if (status === "active") {
-                                cardBorder =
-                                  "border-green-500/40 dark:border-green-500/30";
-                                cardBg = "bg-green-50/40 dark:bg-green-950/10";
+                                cardBorder = "border-[2px] border-green-500";
+                                cardBg = "bg-background";
                               } else if (status === "future") {
-                                cardBorder =
-                                  "border-amber-500/40 dark:border-amber-500/30";
-                                cardBg = "bg-amber-50/40 dark:bg-amber-950/10";
+                                cardBorder = "border-[2px] border-orange-500";
+                                cardBg = "bg-background";
                               }
 
                               return (
@@ -756,6 +721,18 @@ export default function SchedulePage() {
           </div>
         )}
       </main>
+
+      <footer className="mt-12 py-8 text-center text-sm text-muted-foreground w-full border-t border-border/50">
+        Made by{" "}
+        <a
+          href="https://github.com/MuhammadAliyan10"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-foreground hover:underline transition-all"
+        >
+          Aliyan
+        </a>
+      </footer>
     </div>
   );
 }

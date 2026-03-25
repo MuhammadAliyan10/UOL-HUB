@@ -12,12 +12,12 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "UniSchedule — Class Timetable",
+  title: "UOLHUB | Classes Timetable",
   description:
     "View your university class schedule. Filter by department, semester, and section. Updated in real-time from the official timetable.",
   keywords: ["timetable", "schedule", "university", "class schedule"],
   openGraph: {
-    title: "UniSchedule — Class Timetable",
+    title: "UOLHUB | Classes Timetable",
     description: "View your university class schedule with smart filters.",
     type: "website",
   },
